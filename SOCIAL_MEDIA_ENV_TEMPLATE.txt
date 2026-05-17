@@ -1,0 +1,46 @@
+# Social Media API Credentials
+# Add these to your .env file to enable social media posting
+
+# ============================================
+# YOUTUBE
+# ============================================
+# Get from: https://console.developers.google.com
+# OAuth 2.0 Client ID created for Desktop/Web application
+YOUTUBE_CLIENT_ID=your_client_id.apps.googleusercontent.com
+YOUTUBE_CLIENT_SECRET=your_client_secret
+YOUTUBE_REDIRECT_URL=http://localhost:3000/api/social-media/callback/youtube
+
+# ============================================
+# INSTAGRAM/META
+# ============================================
+# Get from: https://developers.facebook.com
+# Requires Meta Business Account
+# Instagram Graph API OAuth
+INSTAGRAM_APP_ID=your_app_id
+INSTAGRAM_APP_SECRET=your_app_secret
+INSTAGRAM_REDIRECT_URL=http://localhost:3000/api/social-media/callback/instagram
+
+# ============================================
+# TIKTOK
+# ============================================
+# Get from: https://developers.tiktok.com
+# TikTok OAuth 2.0 Credentials
+TIKTOK_CLIENT_KEY=your_client_key
+TIKTOK_CLIENT_SECRET=your_client_secret
+TIKTOK_REDIRECT_URL=http://localhost:3000/api/social-media/callback/tiktok
+
+# ============================================
+# TWITTER/X
+# ============================================
+# Get from: https://developer.twitter.com
+# Twitter API v2 OAuth 2.0 Credentials
+TWITTER_CLIENT_ID=your_client_id
+TWITTER_CLIENT_SECRET=your_client_secret
+TWITTER_BEARER_TOKEN=your_bearer_token
+TWITTER_REDIRECT_URL=http://localhost:3000/api/social-media/callback/twitter
+
+# ============================================
+# ENCRYPTION
+# ============================================
+# Change this in production! Used to encrypt stored credentials
+ENCRYPTION_KEY=default-encryption-key-change-in-production

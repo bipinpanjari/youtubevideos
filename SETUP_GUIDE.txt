@@ -1,0 +1,181 @@
+# 🚀 SETUP INSTRUCTIONS FOR AI VIDEO MAKER
+
+## ⚠️ IMPORTANT: Follow these steps in order
+
+---
+
+## STEP 1: Install Node.js ✅
+
+### Download:
+1. Go to: **https://nodejs.org/**
+2. Download the **LTS version** (recommended)
+3. Run the installer
+4. ✅ Check "Automatically install necessary tools"
+5. Click "Next" through the installation
+6. **RESTART YOUR TERMINAL** after installation
+
+### Verify:
+Open a NEW terminal and run:
+```powershell
+node --version
+npm --version
+```
+You should see version numbers (e.g., v20.x.x)
+
+---
+
+## STEP 2: Configure Ollama ✅
+
+### Start Ollama:
+1. Press **Windows Key**
+2. Type "Ollama"
+3. Click to start the Ollama app
+4. You should see Ollama icon in system tray
+
+### Pull a Model:
+Open terminal and run:
+```powershell
+ollama pull llama2
+```
+
+This will download the AI model (~4GB). Wait for it to complete.
+
+### Verify:
+```powershell
+ollama list
+```
+You should see "llama2" in the list.
+
+---
+
+## STEP 3: Get API Keys 🔑
+
+### A. Pexels API Key
+1. Go to: https://www.pexels.com/api/
+2. Click "Get Started"
+3. Sign up (free)
+4. Copy your API key
+5. **Save it somewhere** - you'll need it in Step 4
+
+### B. Pixabay API Key
+1. Go to: https://pixabay.com/api/docs/
+2. Sign up for free account
+3. Scroll down to find your API key
+4. Copy and **save it**
+
+### C. Unsplash Access Key
+1. Go to: https://unsplash.com/developers
+2. Sign up and create a new app
+3. Copy the "Access Key" (NOT Secret Key)
+4. **Save it**
+
+---
+
+## STEP 4: Configure API Keys 📝
+
+### Create .env file:
+1. Open the file: `C:\AI-Video Maker\API_KEYS_TEMPLATE.txt`
+2. Replace the placeholder text with your actual API keys:
+   - Replace `PASTE_YOUR_PEXELS_KEY_HERE` with your Pexels key
+   - Replace `PASTE_YOUR_PIXABAY_KEY_HERE` with your Pixabay key
+   - Replace `PASTE_YOUR_UNSPLASH_KEY_HERE` with your Unsplash key
+3. Save the file as `.env` in the `backend` folder:
+   - Location: `C:\AI-Video Maker\backend\.env`
+   - **Important**: The filename must be exactly `.env` (with the dot at the start)
+
+### Example of what it should look like:
+```
+PEXELS_API_KEY=abc123xyz789yourActualKeyHere
+PIXABAY_API_KEY=456def789ghi012yourKeyHere
+UNSPLASH_ACCESS_KEY=jkl345mno678pqr901yourKeyHere
+```
+
+---
+
+## STEP 5: Install Dependencies 📦
+
+Open terminal in the project folder and run:
+
+```powershell
+# Navigate to project
+cd "C:\AI-Video Maker"
+
+# Install frontend dependencies
+cd frontend
+npm install
+
+# Install backend dependencies
+cd ..\backend
+npm install
+```
+
+This will take a few minutes. Wait for both to complete.
+
+---
+
+## STEP 6: Run the Application 🎬
+
+### You need 2 terminals:
+
+**Terminal 1 - Backend:**
+```powershell
+cd "C:\AI-Video Maker\backend"
+npm run dev
+```
+Wait until you see: `🚀 AI Video Maker Backend running on port 3000`
+
+**Terminal 2 - Frontend:**
+```powershell
+cd "C:\AI-Video Maker\frontend"
+npm run dev
+```
+Wait until you see: `Local: http://localhost:5173/`
+
+### Open Browser:
+Go to: **http://localhost:5173**
+
+---
+
+## ✅ CHECKLIST
+
+Before running the app, make sure:
+- [ ] Node.js installed (check with `node --version`)
+- [ ] Ollama running (check system tray icon)
+- [ ] Ollama model pulled (check with `ollama list`)
+- [ ] API keys added to `backend\.env` file
+- [ ] Dependencies installed (`npm install` in both folders)
+- [ ] Backend running (Terminal 1)
+- [ ] Frontend running (Terminal 2)
+
+---
+
+## 🆘 TROUBLESHOOTING
+
+### "npm is not recognized"
+→ Node.js not installed or terminal not restarted
+→ Install Node.js and restart terminal
+
+### "ollama is not recognized"
+→ Ollama not in PATH or not running
+→ Start Ollama from Start Menu
+
+### "API key error" in browser
+→ Check `backend\.env` file has correct keys
+→ Make sure no extra spaces or quotes
+→ Restart backend server
+
+### Port already in use
+→ Close other applications using port 3000 or 5173
+→ Or change PORT in `.env` file
+
+---
+
+## 📞 NEXT STEPS
+
+Once the app is running:
+1. Select a video category
+2. Enter a prompt for your video
+3. Click "Generate Script with AI"
+4. Watch as Ollama generates your script!
+
+Enjoy creating videos! 🎥✨

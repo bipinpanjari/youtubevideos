@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Ultra dark backgrounds for premium feel */
+    --background: 220 13% 6%;
+    --foreground: 210 40% 98%;
+    --card: 220 13% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 220 13% 9%;
+    --popover-foreground: 210 40% 98%;
+    /* Bright vibrant accent colors for dark mode */
+    --primary: 218 91% 60%;
+    --primary-foreground: 220 13% 12%;
+    --secondary: 272 91% 60%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 13% 15%;
+    --muted-foreground: 215 14% 62%;
+    --accent: 220 13% 15%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 13% 12%;
+    --input: 220 13% 12%;
+    --ring: 218 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Smooth theme transitions */
+  html {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer components {
+  /* Custom scrollbar with theme support */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-muted rounded;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/40 rounded hover:bg-muted-foreground/60 transition-colors;
+  }
+
+  /* Timeline styles */
+  .timeline-track {
+    @apply relative border-b border-border;
+    min-height: 60px;
+    transition: all 0.2s ease;
+  }
+
+  .timeline-clip {
+    @apply absolute top-1 bottom-1 rounded bg-primary/25 border border-primary cursor-move;
+    transition: all 0.2s ease;
+  }
+
+  .timeline-clip:hover {
+    @apply bg-primary/40 border-primary/90 shadow-lg shadow-primary/30;
+  }
+
+  .timeline-clip.selected {
+    @apply bg-primary/50 border-primary ring-2 ring-primary/50;
+  }
+
+  /* Video player */
+  .video-player {
+    @apply w-full h-full bg-black rounded-lg overflow-hidden;
+  }
+
+  /* Button variants */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 px-4 py-2 rounded-md font-medium transition-all duration-200;
+    box-shadow: 0 0 20px rgba(var(--primary), 0.3);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 30px rgba(var(--primary), 0.5);
+  }
+
+  .dark .btn-primary {
+    @apply shadow-lg shadow-primary/40;
+  }
+
+  .dark .btn-primary:hover {
+    @apply shadow-xl shadow-primary/60;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 px-4 py-2 rounded-md font-medium transition-all duration-200;
+  }
+
+  .btn-outline {
+    @apply border border-input bg-background hover:bg-accent hover:text-accent-foreground px-4 py-2 rounded-md font-medium transition-all duration-200;
+  }
+
+  .dark .btn-outline:hover {
+    @apply bg-accent/20 border-primary/50;
+  }
+
+  .btn-ghost {
+    @apply hover:bg-accent hover:text-accent-foreground px-4 py-2 rounded-md font-medium transition-all duration-200;
+  }
+
+  .dark .btn-ghost:hover {
+    @apply bg-accent/20;
+  }
+
+  /* Input styles */
+  .input {
+    @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-200;
+  }
+
+  .dark .input {
+    @apply border-input/50;
+  }
+
+  .dark .input:focus-visible {
+    @apply border-primary ring-primary/50 ring-offset-background;
+  }
+
+  /* Card styles */
+  .card {
+    @apply rounded-lg border bg-card text-card-foreground shadow-sm transition-all duration-200;
+  }
+
+  .dark .card {
+    @apply border-border/50 shadow-lg shadow-black/30;
+  }
+
+  .card:hover {
+    @apply shadow-md;
+  }
+
+  .dark .card:hover {
+    @apply shadow-xl shadow-black/40;
+  }
+
+  .card-header {
+    @apply flex flex-col space-y-1.5 p-6;
+  }
+
+  .card-title {
+    @apply text-2xl font-semibold leading-none tracking-tight;
+  }
+
+  .card-description {
+    @apply text-sm text-muted-foreground;
+  }
+
+  .card-content {
+    @apply p-6 pt-0;
+  }
+
+  /* Waveform visualization */
+  .waveform-container {
+    @apply w-full h-16 bg-muted/30 rounded overflow-hidden transition-colors duration-200;
+  }
+
+  .dark .waveform-container {
+    @apply bg-muted/20;
+  }
+
+  /* Thumbnail grid */
+  .thumbnail-grid {
+    @apply grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4;
+  }
+
+  .thumbnail-item {
+    @apply relative aspect-video rounded-lg overflow-hidden cursor-pointer border-2 border-transparent hover:border-primary transition-all duration-200;
+  }
+
+  .dark .thumbnail-item {
+    @apply shadow-lg shadow-black/30;
+  }
+
+  .dark .thumbnail-item:hover {
+    @apply shadow-xl shadow-primary/30;
+  }
+
+  .thumbnail-item.selected {
+    @apply border-primary ring-2 ring-primary;
+  }
+
+  .dark .thumbnail-item.selected {
+    @apply ring-primary/60 shadow-xl shadow-primary/40;
+  }
+
+  /* Loading spinner */
+  .spinner {
+    @apply inline-block h-4 w-4 animate-spin rounded-full border-2 border-solid border-current border-r-transparent align-[-0.125em] motion-reduce:animate-[spin_1.5s_linear_infinite];
+  }
+
+  /* Toast notification */
+  .toast {
+    @apply fixed bottom-4 right-4 z-50 flex items-center gap-3 rounded-lg border bg-background p-4 shadow-lg transition-all duration-200 animate-in fade-in slide-in-from-bottom-4;
+  }
+
+  .dark .toast {
+    @apply shadow-xl shadow-black/50 border-border/50;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

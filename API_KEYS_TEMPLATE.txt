@@ -1,0 +1,76 @@
+# ============================================
+# AI VIDEO MAKER - API KEY CONFIGURATION
+# ============================================
+# INSTRUCTIONS: Replace the placeholder text with your actual API keys
+# Save this file as ".env" in the backend folder
+
+# ============================================
+# STEP 1: GET PEXELS API KEY
+# ============================================
+# 1. Go to: https://www.pexels.com/api/
+# 2. Click "Get Started" and sign up (free)
+# 3. Copy your API key
+# 4. Replace the text below:
+
+PEXELS_API_KEY=G4wE5WV9hUvzrTolVcUdeBG6GMiKNs0oze7nx6buYybaY0ZgLoFyOIYq
+
+
+# ============================================
+# STEP 2: GET PIXABAY API KEY
+# ============================================
+# 1. Go to: https://pixabay.com/api/docs/
+# 2. Sign up for a free account
+# 3. Find your API key in the documentation
+# 4. Replace the text below:
+
+PIXABAY_API_KEY=PASTE_YOUR_PIXABAY_KEY_HERE
+
+
+# ============================================
+# STEP 3: GET UNSPLASH ACCESS KEY
+# ============================================
+# 1. Go to: https://unsplash.com/developers
+# 2. Create a new application
+# 3. Copy the "Access Key" (NOT the Secret Key)
+# 4. Replace the text below:
+
+UNSPLASH_ACCESS_KEY=PASTE_YOUR_UNSPLASH_KEY_HERE
+
+
+# ============================================
+# STEP 4: GET HUGGING FACE API KEY (REQUIRED FOR IMAGE GENERATION)
+# ============================================
+# 1. Go to: https://huggingface.co/settings/tokens
+# 2. Sign up or log in to Hugging Face
+# 3. Create a new token (read access is sufficient)
+# 4. Replace the text below:
+
+HUGGINGFACE_API_KEY=PASTE_YOUR_HUGGINGFACE_TOKEN_HERE
+
+
+# ============================================
+# STEP 5: GET OPENROUTER API KEY (REQUIRED FOR ADVANCED AI FEATURES)
+# ============================================
+# 1. Go to: https://openrouter.ai/
+# 2. Sign up for a free account
+# 3. Navigate to: https://openrouter.ai/keys
+# 4. Create a new API key
+# 5. Replace the text below:
+
+OPENROUTER_API_KEY=PASTE_YOUR_OPENROUTER_KEY_HERE
+
+
+# ============================================
+# OLLAMA SETTINGS (Already configured)
+# ============================================
+OLLAMA_API_URL=http://localhost:11434
+
+
+# ============================================
+# SERVER SETTINGS (Don't change)
+# ============================================
+PORT=3000
+FRONTEND_URL=http://localhost:5173
+NODE_ENV=development
+UPLOAD_DIR=./uploads
+EXPORT_DIR=./exports

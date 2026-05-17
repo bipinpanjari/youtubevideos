@@ -1,0 +1,66 @@
+[
+  {
+    "id": "workflow-1776488206940-6hjhku9c5",
+    "url": "http://example.com/v.mp4",
+    "status": "failed",
+    "progress": 15,
+    "steps": {
+      "download": "failed",
+      "detection": "pending",
+      "generation": "pending",
+      "texting": "pending"
+    },
+    "clipCount": 5,
+    "createdAt": 1776488206940,
+    "downloadJobId": "download-1776488206941-ngyqrbvxm",
+    "error": "Download failed: URL does not point to a video file"
+  },
+  {
+    "id": "workflow-1776488206985-d2stcj6q9",
+    "url": "http://example.com/v.mp4",
+    "status": "failed",
+    "progress": 15,
+    "steps": {
+      "download": "failed",
+      "detection": "pending",
+      "generation": "pending",
+      "texting": "pending"
+    },
+    "clipCount": 5,
+    "createdAt": 1776488206985,
+    "downloadJobId": "download-1776488206986-4x2mlobjq",
+    "error": "Download failed: URL does not point to a video file"
+  },
+  {
+    "id": "workflow-1776488520122-jmmk7exud",
+    "url": "http://example.com/v.mp4",
+    "status": "failed",
+    "progress": 15,
+    "steps": {
+      "download": "failed",
+      "detection": "pending",
+      "generation": "pending",
+      "texting": "pending"
+    },
+    "clipCount": 5,
+    "createdAt": 1776488520122,
+    "downloadJobId": "download-1776488520122-y4x1dmzl1",
+    "error": "Download failed: URL does not point to a video file"
+  },
+  {
+    "id": "workflow-1776488520162-rdipb3n3a",
+    "url": "http://example.com/v.mp4",
+    "status": "failed",
+    "progress": 15,
+    "steps": {
+      "download": "failed",
+      "detection": "pending",
+      "generation": "pending",
+      "texting": "pending"
+    },
+    "clipCount": 5,
+    "createdAt": 1776488520162,
+    "downloadJobId": "download-1776488520163-v335l5apw",
+    "error": "Download failed: URL does not point to a video file"
+  }
+]

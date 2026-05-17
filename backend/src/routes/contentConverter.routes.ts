@@ -1,0 +1,273 @@
+import { Router, Request, Response } from 'express';
+import axios from 'axios';
+
+const router = Router();
+
+/**
+ * Smart Content Converter Routes
+ * Integrated with existing AI Video Maker backend
+ */
+
+// Helper: Extract YouTube Video ID
+function extractVideoId(url: string): string | null {
+    const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\n?#]+)/,
+        /youtube\.com\/embed\/([^&\n?#]+)/,
+        /youtube\.com\/v\/([^&\n?#]+)/
+    ];
+    
+    for (const pattern of patterns) {
+        const match = url.match(pattern);
+        if (match) return match[1];
+    }
+    return null;
+}
+
+/**
+ * POST /api/content-converter/fetch-content
+ * Extract content from YouTube or web URL
+ */
+router.post('/fetch-content', async (req: Request, res: Response) => {
+    try {
+        const { url } = req.body;
+        
+        if (!url) {
+            return res.status(400).json({ 
+                success: false, 
+                error: 'URL is required' 
+            });
+        }
+
+        let content: string;
+        let metadata: any;
+        let title = 'Content';
+
+        // Detect if YouTube or web URL
+        if (url.includes('youtube') || url.includes('youtu.be')) {
+            // YouTube - use external API or local transcript service
+            try {
+                const videoId = extractVideoId(url);
+                if (!videoId) {
+                    return res.status(400).json({ 
+                        success: false, 
+                        error: 'Invalid YouTube URL' 
+                    });
+                }
+
+                // Try to fetch transcript from external service
+                // For now, return placeholder
+                content = `[YouTube Video: ${videoId}]\n\nTo extract transcripts, install youtube-transcript-api:\npip install youtube-transcript-api`;
+                metadata = {
+                    type: 'youtube',
+                    videoId,
+                    note: 'Transcript extraction requires Python service'
+                };
+                title = `YouTube Video ${videoId}`;
+            } catch (error) {
+                return res.status(400).json({ 
+                    success: false, 
+                    error: 'YouTube transcript extraction failed' 
+                });
+            }
+        } else {
+            // Web page scraping
+            try {
+                const response = await axios.get(url, {
+                    headers: {
+                        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                    },
+                    timeout: 10000
+                });
+
+                // Simple text extraction without cheerio dependency
+                const htmlContent = response.data;
+                
+                // Extract title from meta or h1
+                const titleMatch = htmlContent.match(/<h1[^>]*>([^<]+)<\/h1>|<title[^>]*>([^<]+)<\/title>/i);
+                title = titleMatch ? (titleMatch[1] || titleMatch[2]) : 'Web Content';
+                
+                // Remove script, style, and HTML tags
+                content = htmlContent
+                    .replace(/<script[^>]*>.*?<\/script>/gi, '')
+                    .replace(/<style[^>]*>.*?<\/style>/gi, '')
+                    .replace(/<[^>]+>/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim()
+                    .substring(0, 8000);
+
+                metadata = {
+                    type: 'web',
+                    url,
+                    domain: new URL(url).hostname,
+                    contentLength: content.length,
+                    wordCount: content.split(/\s+/).length
+                };
+            } catch (error: any) {
+                return res.status(400).json({ 
+                    success: false, 
+                    error: `Failed to scrape content: ${error.message}` 
+                });
+            }
+        }
+
+        res.json({
+            success: true,
+            data: {
+                content,
+                title,
+                metadata
+            }
+        });
+
+    } catch (error: any) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+});
+
+/**
+ * POST /api/content-converter/generate-qa
+ * Generate Q&A study guide from content
+ */
+router.post('/generate-qa', async (req: Request, res: Response) => {
+    try {
+        const { content, numQuestions = 7 } = req.body;
+
+        if (!content || content.trim().length === 0) {
+            return res.status(400).json({ 
+                success: false, 
+                error: 'Content is required' 
+            });
+        }
+
+        // Call Claude AI through existing huggingFaceService or create new Claude service
+        // For now, return template
+        const qaList = Array.from({ length: numQuestions }, (_, i) => ({
+            question: `Question ${i + 1}: Based on the content, what is a key point?`,
+            answer: 'This would be generated by Claude AI. Content provided: ' + content.substring(0, 100) + '...'
+        }));
+
+        res.json({
+            success: true,
+            data: {
+                qaList,
+                count: qaList.length,
+                note: 'Q&A generation requires Claude API integration'
+            }
+        });
+
+    } catch (error: any) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+});
+
+/**
+ * POST /api/content-converter/summarize
+ * Generate AI summary of content
+ */
+router.post('/summarize', async (req: Request, res: Response) => {
+    try {
+        const { content, maxLength = 500 } = req.body;
+
+        if (!content || content.trim().length === 0) {
+            return res.status(400).json({ 
+                success: false, 
+                error: 'Content is required' 
+            });
+        }
+
+        // Use simple text summarization (extractive)
+        // For production: call Claude API
+        const sentences = content.match(/[^.!?]+[.!?]+/g) || [];
+        const summaryLength = Math.ceil(sentences.length * 0.3); // Keep 30% of sentences
+        
+        const summary = sentences
+            .slice(0, summaryLength)
+            .join(' ')
+            .substring(0, maxLength);
+
+        res.json({
+            success: true,
+            data: {
+                summary: summary || content.substring(0, maxLength),
+                originalLength: content.length,
+                summaryLength: summary.length,
+                method: 'extractive'
+            }
+        });
+
+    } catch (error: any) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+});
+
+/**
+ * POST /api/content-converter/export-pdf
+ * Export content + Q&A as PDF
+ */
+router.post('/export-pdf', async (req: Request, res: Response) => {
+    try {
+        const { content, qaList, title, url } = req.body;
+
+        if (!content || !title) {
+            return res.status(400).json({ 
+                success: false, 
+                error: 'Content and title are required' 
+            });
+        }
+
+        // For PDF generation, would need reportlab-node or call Python service
+        // Return placeholder for now
+        res.json({
+            success: true,
+            data: {
+                message: 'PDF generation requires Python backend',
+                fileName: `${title.replace(/\s+/g, '_')}.pdf`,
+                note: 'Can be implemented via separate Python service or Node.js PDF library'
+            }
+        });
+
+    } catch (error: any) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+});
+
+/**
+ * GET /api/content-converter/languages
+ * Get supported languages for text-to-speech
+ */
+router.get('/languages', (req: Request, res: Response) => {
+    const languages = [
+        { code: 'en-US', name: '🇺🇸 English (US)' },
+        { code: 'en-GB', name: '🇬🇧 English (UK)' },
+        { code: 'es-ES', name: '🇪🇸 Spanish' },
+        { code: 'fr-FR', name: '🇫🇷 French' },
+        { code: 'de-DE', name: '🇩🇪 German' },
+        { code: 'it-IT', name: '🇮🇹 Italian' },
+        { code: 'pt-BR', name: '🇧🇷 Portuguese' },
+        { code: 'ru-RU', name: '🇷🇺 Russian' },
+        { code: 'ja-JP', name: '🇯🇵 Japanese' },
+        { code: 'zh-CN', name: '🇨🇳 Chinese' },
+        { code: 'ko-KR', name: '🇰🇷 Korean' },
+        { code: 'hi-IN', name: '🇮🇳 Hindi' },
+        { code: 'ar-SA', name: '🇸🇦 Arabic' }
+    ];
+
+    res.json({
+        success: true,
+        data: languages
+    });
+});
+
+export default router;
